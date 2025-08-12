@@ -1,0 +1,20 @@
+{
+  "name": "ai-idiation-platform-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for AI Idiation Platform",
+  "main": "app.js",
+  "scripts": {
+    "start": "serve -s .",
+    "dev": "live-server --port=8080",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}
