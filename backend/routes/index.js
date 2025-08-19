@@ -1,21 +1,24 @@
 const express = require('express');
 const router = express.Router();
 
-// Import route files
+// Import route modules
 const authRoutes = require('./authRoutes');
 const userRoutes = require('./userRoutes');
+const aiRoutes = require('./aiRoutes');
 
-// Mount routers
-router.use('/api/v1/auth', authRoutes);
-router.use('/api/v1/users', userRoutes);
+// Use routes
+router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
+router.use('/ai', aiRoutes);
 
-// Root API route
-router.get('/', (req, res) => {
+// Health check route
+router.get('/health', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'API is running',
     apiVersion: 'v1',
-    documentation: '/api/v1/docs'
+    documentation: '/api/v1/docs',
+    timestamp: new Date()
   });
 });
 
