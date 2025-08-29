@@ -1,0 +1,28 @@
+.app-container{font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; padding:16px}
+.navbar{display:flex; gap:12px; align-items:center; border-bottom:1px solid #eee; padding-bottom:8px; margin-bottom:16px}
+.navbar a{color:#0366d6; text-decoration:none}
+.navbar .spacer{flex:1}
+.page-container{max-width:1000px; margin:0 auto}
+.auth-container{max-width:360px; margin:40px auto; display:flex; flex-direction:column}
+.auth-container form{display:flex; flex-direction:column; gap:8px}
+.auth-container input, .auth-container select, textarea{padding:8px; font-size:14px}
+button{padding:8px 12px; background:#0366d6; color:#fff; border:none; border-radius:4px; cursor:pointer}
+button:disabled{opacity:.6}
+.error{color:#d33}
+.project-list{list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px}
+.project-card{border:1px solid #e5e5e5; border-radius:6px; padding:12px}
+.project-card .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.ideas-list{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+.idea-item{border:1px solid #ddd; padding:8px; border-radius:6px}
+.kanban-container{display:flex; gap:12px}
+.kanban-column{flex:1; background:#f9f9f9; padding:8px; border-radius:6px; min-height:400px}
+.kanban-card{background:#fff; border:1px solid #eee; border-radius:6px; padding:8px; margin-bottom:8px}
+.chat-box{border:1px solid #eee; min-height:300px; padding:8px; margin-bottom:8px; background:#fff}
+.chat-message{padding:4px 0; border-bottom:1px dashed #f0f0f0}
+.docs .docs-layout{display:grid; grid-template-columns:240px 1fr; gap:12px}
+.docs .docs-list{border:1px solid #eee; border-radius:6px; padding:8px}
+.docs .docs-list ul{list-style:none; padding:0; margin:0}
+.docs .docs-list li{padding:6px; cursor:pointer; border-radius:4px}
+.docs .docs-list li.active, .docs .docs-list li:hover{background:#f0f6ff}
+.versions{list-style:none; padding:0}
+.versions li{display:flex; align-items:center; gap:8px; padding:4px 0}
