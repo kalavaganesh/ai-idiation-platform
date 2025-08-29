@@ -3,6 +3,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const http = require('http');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
@@ -13,7 +14,14 @@ const connectDB = require('./config/database');
 // Route imports
 const routes = require('./routes');
 
+// Socket.IO setup
+const setupSocketIO = require('./socket');
+
 const app = express();
+const server = http.createServer(app);
+
+// Initialize Socket.IO
+const io = setupSocketIO(server);
 
 // Connect to database
 connectDB();
@@ -33,6 +41,12 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
+// Make io accessible to routes
+app.use((req, res, next) => {
+  req.io = io;
+  next();
+});
+
 // Routes
 app.use('/api/v1', routes);
 
@@ -45,8 +59,12 @@ app.get('/', (req, res) => {
     endpoints: {
       auth: '/api/v1/auth',
       users: '/api/v1/users',
-      ai: '/api/v1/ai'
-    }
+      ai: '/api/v1/ai',
+      projects: '/api/v1/projects',
+      tasks: '/api/v1/tasks',
+      chats: '/api/v1/chats'
+    },
+    socketEnabled: true
   });
 });
 
@@ -70,12 +88,13 @@ app.use('*', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
   console.log(`Gemini API Key configured: ${process.env.GEMINI_API_KEY ? 'Yes' : 'No'}`);
+  console.log(`Socket.IO initialized and running`);
 });
 
-module.exports = app;
+module.exports = { app, server, io };
 
 
 
