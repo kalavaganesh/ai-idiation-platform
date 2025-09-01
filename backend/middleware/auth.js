@@ -1,3 +1,42 @@
+// const jwt = require('jsonwebtoken');
+// const User = require('../models/User');
+// const config = require('../config/env');
+//
+// // Add this to your existing auth.js file
+// const socketAuth = async (socket, next) => {
+//   try {
+//     const token = socket.handshake.auth.token;
+//
+//     if (!token) {
+//       return next(new Error('No token provided'));
+//     }
+//
+//     const decoded = jwt.verify(token, config.JWT_SECRET);
+//     const user = await User.findById(decoded.id).select('-password');
+//
+//     if (!user) {
+//       return next(new Error('Invalid token'));
+//     }
+//
+//     socket.user = user;
+//     next();
+//   } catch (error) {
+//     console.error('Socket authentication error:', error);
+//     next(new Error('Authentication failed'));
+//   }
+// };
+//
+// module.exports = {
+//   // ... your existing exports
+//   socketAuth
+// };
+//
+
+
+
+
+
+
 const jwt = require('jsonwebtoken');
 const asyncHandler = require('./asyncHandler');
 const ErrorResponse = require('../utils/errorResponse');
